@@ -270,10 +270,8 @@
   }
 
   function taskCard(task) {
-    const done = Boolean(todayTaskLog(task.id));
     return `
-      <button class="task-card ${done ? 'done' : ''}" data-action="toggle-task" data-id="${esc(task.id)}" aria-pressed="${done}">
-        <span class="task-check">${ICON.check}</span>
+      <button class="task-card" data-action="toggle-task" data-id="${esc(task.id)}">
         <span class="task-art">${art(task.art)}</span>
         <span class="task-info">
           <h3>${esc(task.title)}</h3>
@@ -283,16 +281,21 @@
   }
 
   function homeView() {
-    const doneCount = state.tasks.filter(task => todayTaskLog(task.id)).length;
+    const pendingTasks = state.tasks.filter(task => !todayTaskLog(task.id));
+    const doneCount = state.tasks.length - pendingTasks.length;
+    const tasksDone = state.tasks.length > 0 && pendingTasks.length === 0;
     return `${topbar()}${heroView()}
       <section class="page-section" aria-labelledby="today-title">
         <div class="section-heading">
-          <div><h2 id="today-title">今天赚星星</h2><p>点一下，小星星就亮啦</p></div>
+          <div><h2 id="today-title">今天赚星星</h2><p>每件事今天只能做一次</p></div>
           <span class="count-pill">${doneCount} / ${state.tasks.length}</span>
         </div>
         <div class="task-grid">
-          ${state.tasks.length ? state.tasks.map(taskCard).join('') : `
-            <div class="empty-card">${art('lizard')}<p>还没有事情可以做</p><button class="primary-button" data-action="open-parent">${ICON.plus} 添加</button></div>`}
+          ${tasksDone
+            ? `<div class="empty-card complete">${art('dog')}<p>今天的星星全都赚到啦！</p></div>`
+            : state.tasks.length
+              ? pendingTasks.map(taskCard).join('')
+              : `<div class="empty-card">${art('lizard')}<p>还没有事情可以做</p><button class="primary-button" data-action="open-parent">${ICON.plus} 添加</button></div>`}
         </div>
       </section>${bottomNav()}`;
   }
@@ -716,14 +719,7 @@
   function toggleTask(id) {
     const task = state.tasks.find(item => item.id === id);
     if (!task) return;
-    const existing = todayTaskLog(id);
-    if (existing) {
-      state.logs = state.logs.filter(log => log.id !== existing.id);
-      saveState();
-      render();
-      toast(`已撤销「${task.title}」`);
-      return;
-    }
+    if (todayTaskLog(id)) return;
     const now = new Date();
     state.logs.push({
       id: uid('log'), type: 'earn', taskId: task.id, title: task.title, art: task.art,

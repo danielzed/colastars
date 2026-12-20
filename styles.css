@@ -417,32 +417,6 @@ button:focus-visible, input:focus-visible {
 }
 
 .reward-pill svg { width: 15px; height: 15px; }
-.task-check {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border: 2px solid #d9ddec;
-  border-radius: 9px;
-  background: #fff;
-  color: #fff;
-  transition: .2s ease;
-}
-
-.task-check svg { width: 15px; height: 15px; opacity: 0; transform: scale(.4); transition: .2s ease; }
-.task-card.done {
-  border-color: rgba(89, 201, 170, .55);
-  background: linear-gradient(145deg, #fff, #effcf8);
-}
-.task-card.done .task-check { border-color: var(--mint); background: var(--mint); }
-.task-card.done .task-check svg { opacity: 1; transform: scale(1); }
-.task-card.done .task-art { transform: rotate(-4deg) scale(.94); }
-.task-card.done .task-info h3 { color: #438b79; }
-.task-card.done .reward-pill { background: #dcf6ef; color: #347765; }
-
 .empty-card {
   grid-column: 1 / -1;
   display: flex;
@@ -459,6 +433,13 @@ button:focus-visible, input:focus-visible {
 }
 .empty-card .art { width: 85px; height: 85px; margin-bottom: 8px; }
 .empty-card p { margin: 0 0 12px; font-size: 14px; }
+.empty-card.complete {
+  border-style: solid;
+  border-color: rgba(89, 201, 170, .4);
+  background: linear-gradient(145deg, #fff, #ebfaf5);
+}
+.empty-card.complete .art { width: 105px; height: 105px; }
+.empty-card.complete p { margin: 0; color: #347765; font-weight: 900; }
 
 .primary-button, .soft-button, .danger-button {
   display: inline-flex;
