@@ -152,7 +152,7 @@ button:focus-visible, input:focus-visible {
 
 .hero-card {
   position: relative;
-  min-height: 270px;
+  min-height: 218px;
   overflow: hidden;
   border: 2px solid rgba(130, 158, 238, .22);
   border-radius: 34px;
@@ -192,10 +192,12 @@ button:focus-visible, input:focus-visible {
   z-index: 2;
   display: flex;
   width: 58%;
-  min-height: 270px;
-  padding: 28px 0 24px 28px;
+  min-height: 218px;
+  padding: 24px 0 20px 24px;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
   color: #fff;
 }
 
@@ -213,24 +215,13 @@ button:focus-visible, input:focus-visible {
 }
 .hero-kicker svg { width: 16px; height: 16px; flex: 0 0 auto; }
 
-.balance-line { display: flex; align-items: center; gap: 10px; margin-top: 13px; }
-.balance-number {
-  font-size: clamp(58px, 12vw, 84px);
+.hero-greeting {
+  max-width: 5.5em;
+  font-size: clamp(20px, 4vw, 27px);
   font-weight: 900;
-  line-height: .95;
-  letter-spacing: -.07em;
-  text-shadow: 0 5px 0 rgba(55, 48, 146, .2);
-}
-
-.hero-star { width: 42px; height: 42px; filter: drop-shadow(0 4px 0 rgba(55, 48, 146, .2)); }
-.balance-caption { margin-top: 3px; font-size: 16px; font-weight: 800; letter-spacing: .08em; }
-.hero-mini-stats { display: flex; gap: 8px; margin-top: auto; }
-.hero-mini-stats span {
-  padding: 7px 10px;
-  border-radius: 11px;
-  background: rgba(38, 43, 126, .2);
-  font-size: 12px;
-  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.04em;
+  text-shadow: 0 3px 0 rgba(55, 48, 146, .16);
 }
 
 .hero-art {
@@ -239,7 +230,7 @@ button:focus-visible, input:focus-visible {
   bottom: -8px;
   z-index: 1;
   width: min(45%, 350px);
-  height: 286px;
+  height: 244px;
   pointer-events: none;
 }
 
@@ -294,7 +285,6 @@ button:focus-visible, input:focus-visible {
 .jar-count.small-count .count-star .jar-star { width: 26px; height: 26px; }
 .jar-count b { display: block; font-size: 22px; line-height: 1; }
 .jar-count small { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 10px; font-weight: 800; white-space: nowrap; }
-.jar-equation { padding: 8px 9px; border-radius: 13px; background: var(--lavender-soft); color: var(--lavender-deep); font-size: 10px; font-weight: 900; text-align: center; white-space: nowrap; }
 .jar-scene { position: relative; width: 188px; height: 222px; flex: 0 0 auto; }
 .jar-lid {
   position: absolute;
@@ -828,14 +818,13 @@ button:focus-visible, input:focus-visible {
   .task-grid, .wish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wish-card { min-height: 290px; }
   .history-layout { grid-template-columns: minmax(0, 1fr); }
-  .hero-card { min-height: 310px; }
-  .hero-copy { min-height: 310px; padding: 36px 0 30px 38px; }
-  .hero-art { width: 300px; height: 320px; right: 18px; bottom: -10px; }
+  .hero-card { min-height: 250px; }
+  .hero-copy { min-height: 250px; padding: 30px 0 28px 38px; }
+  .hero-art { width: 285px; height: 272px; right: 18px; bottom: -10px; }
   .star-jar-card { display: grid; grid-template-columns: minmax(0, 1fr) 225px; grid-template-areas: "head jar" "break jar"; column-gap: 26px; align-items: center; padding: 21px 28px 19px; }
   .jar-heading { grid-area: head; align-self: end; }
   .jar-layout { display: contents; }
   .jar-breakdown { grid-area: break; grid-template-columns: 1fr 1fr; align-self: start; margin-top: 12px; }
-  .jar-equation { grid-column: 1 / -1; }
   .jar-scene { grid-area: jar; width: 220px; height: 238px; justify-self: center; }
   .pet-room { padding: 20px; }
   .pet-grid { gap: 15px; }
@@ -854,9 +843,9 @@ button:focus-visible, input:focus-visible {
 
 @media (min-width: 900px) {
   .app-shell { width: min(1180px, 100%); }
-  .hero-card { min-height: 326px; }
-  .hero-copy { min-height: 326px; padding: 38px 0 32px 42px; }
-  .hero-art { width: 340px; height: 350px; right: 24px; bottom: -12px; }
+  .hero-card { min-height: 270px; }
+  .hero-copy { min-height: 270px; padding: 34px 0 30px 42px; }
+  .hero-art { width: 310px; height: 292px; right: 24px; bottom: -12px; }
   .star-jar-card { grid-template-columns: minmax(0, 1fr) 245px; padding-right: 34px; }
   .jar-scene { width: 235px; height: 252px; }
   .history-layout { grid-template-columns: minmax(0, 1.2fr) minmax(350px, .8fr); align-items: start; }
@@ -869,16 +858,11 @@ button:focus-visible, input:focus-visible {
   .brand strong { font-size: 16px; }
   .brand small { display: none; }
   .brand-mark { width: 39px; height: 39px; }
-  .hero-card { min-height: 242px; border-radius: 30px; }
-  .hero-copy { width: 58%; min-height: 242px; padding: 22px 0 19px 21px; }
+  .hero-card { min-height: 190px; border-radius: 30px; }
+  .hero-copy { width: 58%; min-height: 190px; padding: 18px 0 17px 20px; }
   .hero-kicker { padding: 6px 10px; font-size: 11px; }
-  .balance-line { gap: 7px; margin-top: 10px; }
-  .balance-number { font-size: 57px; }
-  .hero-star { width: 32px; height: 32px; }
-  .balance-caption { font-size: 14px; letter-spacing: .02em; }
-  .hero-mini-stats { gap: 5px; }
-  .hero-mini-stats span { padding: 5px 7px; font-size: 10px; }
-  .hero-art { right: -6px; bottom: -8px; width: 49%; height: 230px; }
+  .hero-greeting { font-size: 20px; }
+  .hero-art { right: -6px; bottom: -8px; width: 49%; height: 205px; }
   .star-jar-card { margin-top: 12px; padding: 13px 10px 10px; border-radius: 24px; }
   .jar-heading { margin: 0 3px; }
   .jar-kicker { font-size: 9.5px; }
@@ -893,7 +877,6 @@ button:focus-visible, input:focus-visible {
   .jar-count.small-count .count-star .jar-star { width: 22px; height: 22px; }
   .jar-count b { font-size: 19px; }
   .jar-count small { margin-top: 2px; font-size: 8.5px; }
-  .jar-equation { padding: 6px 4px; font-size: 8.5px; }
   .jar-scene { width: 157px; height: 193px; }
   .jar-lid { top: 5px; height: 24px; border-width: 3px; }
   .jar-body { inset: 22px 7% 2px; border-width: 3px; border-radius: 18px 18px 36px 36px; }

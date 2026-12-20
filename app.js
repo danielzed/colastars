@@ -185,7 +185,7 @@
       <header class="topbar">
         <button class="brand" data-action="go-home" aria-label="回到星星屋">
           <span class="brand-mark">${ICON.star}</span>
-          <span><strong>小可乐的星星屋</strong><small>COLA'S STAR HOUSE</small></span>
+          <span><strong>小可乐的星星屋</strong></span>
         </button>
         <button class="icon-button" data-action="open-parent" aria-label="家长管理">${ICON.gear}</button>
       </header>`;
@@ -195,7 +195,7 @@
     const tabs = [
       ['home', ICON.home, '星星'],
       ['shop', ICON.gift, '愿望'],
-      ['history', ICON.chart, '脚印']
+      ['history', ICON.chart, '记录']
     ];
     return `<nav class="bottom-nav" aria-label="主要页面">${tabs.map(([id, icon, label]) => `
       <button class="nav-button ${activeTab === id ? 'active' : ''}" data-action="nav" data-tab="${id}" aria-current="${activeTab === id ? 'page' : 'false'}">
@@ -204,18 +204,12 @@
   }
 
   function heroView() {
-    const { earned, spent, balance } = totals();
     const now = new Date();
     return `
-      <section class="hero-card" aria-label="小可乐现在有 ${balance} 颗星星">
+      <section class="hero-card" aria-label="小可乐的星星屋">
         <div class="hero-copy">
           <span class="hero-kicker">${ICON.paw} ${now.getMonth() + 1}/${now.getDate()} · 周${weekday(dateKey(now))}</span>
-          <div class="balance-line">
-            <span class="balance-number">${balance}</span>
-            <span class="hero-star">${ICON.star}</span>
-          </div>
-          <span class="balance-caption">我的小星星</span>
-          <div class="hero-mini-stats"><span>攒了 ${earned}</span><span>花掉 ${spent}</span></div>
+          <span class="hero-greeting">攒星星，换愿望</span>
         </div>
         <div class="hero-art"><img class="elsa-photo" src="assets/elsa-frozen2.jpg" alt=""></div>
       </section>
@@ -250,7 +244,6 @@
           <div class="jar-breakdown">
             <div class="jar-count big-count"><span class="count-star">${jarStarMarkup('big', 0)}</span><div><b>${bigCount}</b><small>颗大星星</small></div></div>
             <div class="jar-count small-count"><span class="count-star">${jarStarMarkup('small', 0)}</span><div><b>${smallCount}</b><small>颗小星星</small></div></div>
-            <div class="jar-equation">${bigCount} × 10 + ${smallCount} = ${balance}★</div>
           </div>
           <div class="jar-scene" aria-hidden="true">
             <div class="jar-lid"></div>
@@ -323,10 +316,10 @@
     const pendingTasks = state.tasks.filter(task => !todayTaskLog(task.id));
     const doneCount = state.tasks.length - pendingTasks.length;
     const tasksDone = state.tasks.length > 0 && pendingTasks.length === 0;
-    return `${topbar()}${heroView()}${starJarView()}${petSectionView()}
+    return `${topbar()}${heroView()}${starJarView()}
       <section class="page-section" aria-labelledby="today-title">
         <div class="section-heading">
-          <div><h2 id="today-title">今天赚星星</h2><p>每件事今天只能做一次</p></div>
+          <div><h2 id="today-title">今天赚星星</h2><p>今天每件只做一次</p></div>
           <span class="count-pill">${doneCount} / ${state.tasks.length}</span>
         </div>
         <div class="task-grid">
@@ -336,7 +329,7 @@
               ? pendingTasks.map(taskCard).join('')
               : `<div class="empty-card">${art('lizard')}<p>还没有事情可以做</p><button class="primary-button" data-action="open-parent">${ICON.plus} 添加</button></div>`}
         </div>
-      </section>${bottomNav()}`;
+      </section>${petSectionView()}${bottomNav()}`;
   }
 
   function wishCard(wish, balance) {
@@ -369,7 +362,7 @@
       <div class="wallet-strip">
         <span class="wallet-star">${ICON.star}</span>
         <b>${balance} 颗</b>
-        <span>现在可以用</span>
+        <span>可以换愿望</span>
       </div>
       <section class="page-section" aria-label="可以兑换的愿望">
         <div class="wish-grid">
@@ -421,7 +414,7 @@
 
   function ledgerView(logs) {
     const filtered = logs.filter(log => historyFilter === 'all' || log.type === historyFilter);
-    if (!filtered.length) return `<div class="ledger-empty">这里还没有脚印</div>`;
+    if (!filtered.length) return `<div class="ledger-empty">这里还没有记录</div>`;
     return `<div class="ledger-list">${filtered.slice(0, 80).map(log => `
       <div class="ledger-row">
         <span class="ledger-art">${art(log.art || (log.type === 'earn' ? 'read' : 'gift'))}</span>
@@ -434,7 +427,7 @@
     const data = historyData();
     return `${topbar()}
       <div class="section-heading">
-        <div><h1>最近 14 天</h1><p>每颗星星都算数</p></div>
+        <div><h1>星星记录</h1><p>攒的和花的都在这里</p></div>
       </div>
       <div class="history-layout">
         <section class="panel" aria-labelledby="chart-title">
@@ -447,7 +440,7 @@
         </section>
         <section class="panel" aria-labelledby="ledger-title">
           <div class="panel-title">
-            <h2 id="ledger-title">星星账本</h2>
+            <h2 id="ledger-title">每一笔</h2>
             <div class="filter-tabs" role="tablist" aria-label="记录筛选">
               ${[['all', '全部'], ['earn', '攒'], ['spend', '花']].map(([key, label]) => `
                 <button class="filter-tab ${historyFilter === key ? 'active' : ''}" data-action="filter-history" data-filter="${key}" role="tab" aria-selected="${historyFilter === key}">${label}</button>`).join('')}
