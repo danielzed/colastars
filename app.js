@@ -3,7 +3,9 @@
 
   const STORE_KEY = 'cola-stars-v1';
   const DAYS = 14;
+  // 定价规则：1★ = ¥1。界面只显示星星，默认物价按这条规则换算。
   const YUAN_PER_STAR = 1;
+  const starsForYuan = yuan => Math.round(yuan / YUAN_PER_STAR);
   const APP = document.getElementById('app');
   const MODAL = document.getElementById('modal-root');
   const TOAST = document.getElementById('toast-root');
@@ -35,9 +37,9 @@
   };
 
   const defaultPets = () => ([
-    { id: 'lizard', name: '小蜥蜴', art: 'lizard', target: 200, fed: 0, boughtAt: null },
-    { id: 'cat', name: '小猫', art: 'cat', target: 800, fed: 0, boughtAt: null },
-    { id: 'dog', name: '小狗', art: 'dog', target: 1200, fed: 0, boughtAt: null }
+    { id: 'lizard', name: '小蜥蜴', art: 'lizard', target: starsForYuan(200), fed: 0, boughtAt: null },
+    { id: 'cat', name: '小猫', art: 'cat', target: starsForYuan(800), fed: 0, boughtAt: null },
+    { id: 'dog', name: '小狗', art: 'dog', target: starsForYuan(1200), fed: 0, boughtAt: null }
   ]);
 
   const defaultState = () => ({
@@ -51,12 +53,12 @@
       { id: 't-water', title: '好好喝水', stars: 2, art: 'water' }
     ],
     wishes: [
-      { id: 'w-icecream', title: '冰淇淋', cost: 8, art: 'icecream' },
-      { id: 'w-cartoon', title: '看动画', cost: 12, art: 'movie' },
-      { id: 'w-park', title: '去游乐场', cost: 30, art: 'park' },
-      { id: 'w-book', title: '新绘本', cost: 25, art: 'book' },
-      { id: 'w-plushie', title: '毛绒玩偶', cost: 45, art: 'plushie' },
-      { id: 'w-gift', title: '神秘礼物', cost: 60, art: 'gift' }
+      { id: 'w-icecream', title: '冰淇淋', cost: starsForYuan(8), art: 'icecream' },
+      { id: 'w-cartoon', title: '看动画', cost: starsForYuan(12), art: 'movie' },
+      { id: 'w-park', title: '去游乐场', cost: starsForYuan(30), art: 'park' },
+      { id: 'w-book', title: '新绘本', cost: starsForYuan(25), art: 'book' },
+      { id: 'w-plushie', title: '毛绒玩偶', cost: starsForYuan(45), art: 'plushie' },
+      { id: 'w-gift', title: '神秘礼物', cost: starsForYuan(60), art: 'gift' }
     ],
     pets: defaultPets(),
     logs: []
@@ -212,7 +214,7 @@
             <span class="balance-number">${balance}</span>
             <span class="hero-star">${ICON.star}</span>
           </div>
-          <span class="balance-caption">我的小星星 <b>1★ = ¥${YUAN_PER_STAR}</b></span>
+          <span class="balance-caption">我的小星星</span>
           <div class="hero-mini-stats"><span>攒了 ${earned}</span><span>花掉 ${spent}</span></div>
         </div>
         <div class="hero-art"><img class="elsa-photo" src="assets/elsa-frozen2.jpg" alt=""></div>
@@ -245,7 +247,7 @@
         </div>
         <div class="pet-copy"><b>${esc(pet.name)}</b><small>${petStatus(pet)}</small></div>
         <div class="pet-progress-track"><div class="pet-progress-fill" style="width:${Math.round(progress * 100)}%"></div></div>
-        <div class="pet-numbers"><b>${fed} / ${target}★</b><span>目标 ¥${starYuan(target)}</span></div>
+        <div class="pet-numbers"><b>${fed} / ${target}★</b><span>目标 ${target}★</span></div>
         ${bought
           ? `<button class="pet-feed-button bought-button" disabled>${ICON.check} 已回家</button>`
           : ready
@@ -259,14 +261,10 @@
       <section class="pet-room" aria-labelledby="pet-room-title">
         <div class="pet-room-heading">
           <div><h2 id="pet-room-title">宠物成长屋</h2><p>喂星星，陪它慢慢长大</p></div>
-          <span class="rate-pill">1★ = ¥${YUAN_PER_STAR}</span>
+          <span class="count-pill">${state.pets.length} 只</span>
         </div>
         <div class="pet-grid">${state.pets.map(petCard).join('')}</div>
       </section>`;
-  }
-
-  function starYuan(stars) {
-    return Math.round(Number(stars) * YUAN_PER_STAR);
   }
 
   function taskCard(task) {
@@ -312,7 +310,7 @@
           <h3>${esc(wish.title)}</h3>
           <div class="wish-progress">
             <div class="wish-progress-track"><div class="wish-progress-fill" style="width:${percent}%"></div></div>
-            <div class="wish-progress-label"><span>${ICON.star} ${cost} = ¥${starYuan(cost)}</span><span>${affordable ? '可以兑换' : `还差 ${shortfall}`}</span></div>
+            <div class="wish-progress-label"><span>${ICON.star} ${cost}</span><span>${affordable ? '可以兑换' : `还差 ${shortfall}`}</span></div>
           </div>
         </div>
         <button class="primary-button" data-action="ask-redeem" data-id="${esc(wish.id)}" ${affordable ? '' : 'disabled'}>
@@ -330,7 +328,7 @@
       <div class="wallet-strip">
         <span class="wallet-star">${ICON.star}</span>
         <b>${balance} 颗</b>
-        <span>1★ = ¥${YUAN_PER_STAR}</span>
+        <span>现在可以用</span>
       </div>
       <section class="page-section" aria-label="可以兑换的愿望">
         <div class="wish-grid">
@@ -420,9 +418,7 @@
   }
 
   function manageRow(item, kind) {
-    const amount = kind === 'task'
-      ? `+${item.stars}★ = ¥${starYuan(item.stars)}`
-      : `${item.cost}★ = ¥${starYuan(item.cost)}`;
+    const amount = kind === 'task' ? `+${item.stars}★` : `${item.cost}★`;
     return `
       <div class="manage-row">
         <span>${art(item.art)}</span>
@@ -437,7 +433,7 @@
     return `
       <div class="manage-row">
         <span>${art(pet.art)}</span>
-        <span class="manage-copy"><b>${esc(pet.name)}</b><span>${pet.fed}/${pet.target}★ · 目标 ¥${starYuan(pet.target)} · ${petStatus(pet)}</span></span>
+        <span class="manage-copy"><b>${esc(pet.name)}</b><span>${pet.fed}/${pet.target}★ · ${petStatus(pet)}</span></span>
         ${ready ? `<button class="small-text-action" data-action="ask-buy-pet" data-id="${esc(pet.id)}">接回家</button>` : ''}
         ${pet.boughtAt ? '<span class="manage-badge">已回家</span>' : ''}
         <button class="mini-action" data-action="edit-pet" data-id="${esc(pet.id)}" aria-label="修改${esc(pet.name)}目标">${ICON.edit}</button>
@@ -449,7 +445,7 @@
       <div class="parent-screen">
         <header class="parent-header">
           <button class="icon-button back-button" data-action="close-parent" aria-label="返回小可乐的星星屋">${ICON.back}</button>
-          <div><h1>家长管理</h1><p>1★ = ¥${YUAN_PER_STAR}</p></div>
+          <div><h1>家长管理</h1><p>设定事情、奖励和星星目标</p></div>
         </header>
         <section class="panel manage-panel">
           <div class="panel-title"><h2>赚星星</h2><button class="primary-button" data-action="add-item" data-kind="task">${ICON.plus} 添加</button></div>
@@ -510,7 +506,6 @@
             <span>颗星星</span>
             <button type="button" data-action="step-value" data-step="1" aria-label="增加">+</button>
           </div>
-          <p class="rate-note">1★ = ¥${YUAN_PER_STAR}，星星数字就是金额</p>
           <div class="modal-actions">
             <button class="soft-button" type="button" data-action="close-modal">取消</button>
             <button class="primary-button" type="submit">${ICON.check} 保存</button>
@@ -527,14 +522,13 @@
         <form class="modal-card" id="pet-target-form" novalidate>
           <div class="modal-head"><h2>${esc(pet.name)}的目标</h2><button class="modal-close" type="button" data-action="close-modal" aria-label="关闭">${ICON.close}</button></div>
           <div class="pet-target-preview">${art(pet.art)}</div>
-          <label class="field-label" for="pet-target-value">准备花多少钱接它回家？</label>
+          <label class="field-label" for="pet-target-value">准备攒多少颗星星接它回家？</label>
           <div class="stepper">
             <button type="button" data-action="step-target" data-step="-50" aria-label="减少五十">−</button>
             <input id="pet-target-value" name="value" type="number" min="1" max="10000" inputmode="numeric" value="${pet.target}">
             <span>颗星星</span>
             <button type="button" data-action="step-target" data-step="50" aria-label="增加五十">+</button>
           </div>
-          <p class="rate-note">1★ = ¥${YUAN_PER_STAR}，数字就是目标金额</p>
           <div class="modal-actions">
             <button class="soft-button" type="button" data-action="close-modal">取消</button>
             <button class="primary-button" type="submit">${ICON.check} 保存</button>
@@ -556,7 +550,7 @@
           <div class="modal-head"><h2 id="feed-title">喂${esc(pet.name)}吃星星</h2><button class="modal-close" data-action="close-modal" aria-label="关闭">${ICON.close}</button></div>
           <div class="feed-hero">
             <div class="feed-pet-art">${art(pet.art)}</div>
-            <div class="feed-copy"><b>${pet.fed} / ${pet.target}★</b><span>还差 ${remaining}★ = ¥${starYuan(remaining)}</span></div>
+            <div class="feed-copy"><b>${pet.fed} / ${pet.target}★</b><span>还差 ${remaining}★</span></div>
           </div>
           <div class="pet-progress-track feed-progress"><div class="pet-progress-fill" style="width:${percent}%"></div></div>
           ${amounts.length ? `
@@ -564,7 +558,7 @@
             <div class="feed-options">
               ${amounts.map(amount => `
                 <button class="feed-option" data-action="feed-pet" data-id="${esc(pet.id)}" data-amount="${amount}">
-                  <span>${ICON.star} ${amount}★</span><small>¥${starYuan(amount)}</small>
+                  <span>${ICON.star} ${amount}★</span>
                 </button>`).join('')}
             </div>` : `<div class="feed-empty">${art('lizard')}<span>星星还不够，先去完成今天的小事吧</span></div>`}
           <button class="soft-button feed-cancel" data-action="close-modal">${amounts.length ? '先不喂' : '知道啦'}</button>
@@ -782,7 +776,7 @@
     modal = {
       type: 'confirm', confirmAction: 'close',
       title: `${pet.name}攒够啦！`,
-      message: `已经攒够 ${pet.target}★ = ¥${starYuan(pet.target)}，和爸爸妈妈一起去接它回家吧！`,
+      message: `已经攒够 ${pet.target}★，和爸爸妈妈一起去接它回家吧！`,
       art: pet.art, confirmLabel: '好呀'
     };
     renderModal();
@@ -840,7 +834,7 @@
     if (!pet || pet.boughtAt || pet.fed < pet.target) return;
     modal = {
       type: 'confirm', confirmAction: 'buy-pet', payload: { id },
-      title: `把${pet.name}接回家？`, message: `已经攒够 ${pet.target}★ = ¥${starYuan(pet.target)}`,
+      title: `把${pet.name}接回家？`, message: `已经攒够 ${pet.target}★`,
       art: pet.art, confirmLabel: '接回家'
     };
     renderModal();

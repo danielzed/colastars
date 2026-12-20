@@ -224,16 +224,6 @@ button:focus-visible, input:focus-visible {
 
 .hero-star { width: 42px; height: 42px; filter: drop-shadow(0 4px 0 rgba(55, 48, 146, .2)); }
 .balance-caption { margin-top: 3px; font-size: 16px; font-weight: 800; letter-spacing: .08em; }
-.balance-caption b {
-  display: inline-block;
-  margin-left: 5px;
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: rgba(39, 52, 105, .22);
-  font-size: 10px;
-  letter-spacing: 0;
-  vertical-align: 2px;
-}
 .hero-mini-stats { display: flex; gap: 8px; margin-top: auto; }
 .hero-mini-stats span {
   padding: 7px 10px;
@@ -286,7 +276,6 @@ button:focus-visible, input:focus-visible {
 }
 .pet-room-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; }
 .pet-room-heading p { margin: 3px 0 0; color: var(--ink-soft); font-size: 12px; }
-.rate-pill { flex: 0 0 auto; padding: 6px 9px; border-radius: 999px; background: var(--gold-soft); color: #7a5700; font-size: 11px; font-weight: 900; }
 
 .pet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
 .pet-card {
@@ -661,7 +650,6 @@ button:focus-visible, input:focus-visible {
 .stepper button { width: 46px; height: 46px; border: 0; border-radius: 14px; background: var(--lavender-soft); color: var(--lavender-deep); font-size: 23px; font-weight: 900; cursor: pointer; }
 .stepper input { width: 92px; height: 46px; border: 2px solid #e1e4f1; border-radius: 14px; background: #fbfbfe; text-align: center; font-weight: 900; }
 .stepper span { color: var(--ink-soft); font-size: 13px; font-weight: 700; }
-.rate-note { margin: 9px 2px 0; color: var(--ink-soft); font-size: 11px; font-weight: 700; }
 .pet-target-preview { display: grid; width: 112px; height: 112px; margin: 0 auto 4px; place-items: center; border-radius: 34px; background: linear-gradient(145deg, #eef8ff, #f2efff); }
 .pet-target-preview .art { width: 96px; height: 96px; }
 .feed-hero { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 22px; background: linear-gradient(145deg, #edf8ff, #f4f0ff); }
@@ -670,11 +658,10 @@ button:focus-visible, input:focus-visible {
 .feed-copy span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
 .feed-progress { height: 10px; margin-top: 12px; }
 .feed-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-.feed-option { display: flex; min-height: 62px; padding: 9px 12px; align-items: center; justify-content: space-between; gap: 8px; border: 2px solid #dfe2f1; border-radius: 17px; background: #fff; color: var(--ink); cursor: pointer; transition: transform .16s ease, border-color .16s ease; }
+.feed-option { display: flex; min-height: 62px; padding: 9px 12px; align-items: center; justify-content: center; gap: 8px; border: 2px solid #dfe2f1; border-radius: 17px; background: #fff; color: var(--ink); cursor: pointer; transition: transform .16s ease, border-color .16s ease; }
 .feed-option:hover { border-color: var(--lavender); transform: translateY(-1px); }
 .feed-option span { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 900; }
 .feed-option span svg { width: 19px; height: 19px; }
-.feed-option small { color: var(--ink-soft); font-size: 11px; font-weight: 800; }
 .feed-empty { display: flex; margin-top: 15px; padding: 14px; align-items: center; gap: 9px; border-radius: 17px; background: var(--ice-soft); color: #4b6485; font-size: 12px; font-weight: 700; }
 .feed-empty .art { width: 45px; height: 45px; flex: 0 0 auto; }
 .feed-cancel { width: 100%; margin-top: 14px; }
@@ -785,7 +772,6 @@ button:focus-visible, input:focus-visible {
   .balance-number { font-size: 57px; }
   .hero-star { width: 32px; height: 32px; }
   .balance-caption { font-size: 14px; letter-spacing: .02em; }
-  .balance-caption b { margin-left: 3px; padding: 2px 5px; font-size: 9px; }
   .hero-mini-stats { gap: 5px; }
   .hero-mini-stats span { padding: 5px 7px; font-size: 10px; }
   .hero-art { right: -6px; bottom: -8px; width: 49%; height: 230px; }
@@ -793,7 +779,6 @@ button:focus-visible, input:focus-visible {
   .pet-room-heading { margin: 0 4px 9px; }
   .pet-room-heading h2 { font-size: 18px; }
   .pet-room-heading p { font-size: 10px; }
-  .rate-pill { padding: 5px 7px; font-size: 9px; }
   .pet-grid { gap: 6px; }
   .pet-card { padding: 10px 4px 7px; border-radius: 19px; }
   .pet-avatar { width: 61px; height: 61px; border-radius: 21px; }
