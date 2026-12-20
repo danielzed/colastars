@@ -1,0 +1,7 @@
+.tooling/
+.git-tool/
+android/.gradle/
+android/local.properties
+android/**/build/
+*.iml
+.idea/

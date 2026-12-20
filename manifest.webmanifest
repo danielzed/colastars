@@ -1,0 +1,14 @@
+{
+  "name": "小可乐的星星屋",
+  "short_name": "星星屋",
+  "description": "用小星星记录好习惯，也看见每一个愿望的代价。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ff",
+  "theme_color": "#6c63e8",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
