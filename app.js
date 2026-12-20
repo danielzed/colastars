@@ -219,7 +219,48 @@
         </div>
         <div class="hero-art"><img class="elsa-photo" src="assets/elsa-frozen2.jpg" alt=""></div>
       </section>
-      ${petSectionView()}`;
+      `;
+  }
+
+  function jarStarMarkup(type, index) {
+    const isBig = type === 'big';
+    const tilt = ((index * 37) % 23) - 11;
+    const svg = isBig
+      ? `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 5.6 11.5L42 17.3l-9.1 8.9 2.2 12.5L24 32.8l-11.1 5.9 2.2-12.5L6 17.3l12.4-1.8Z" fill="#ffc83d" stroke="#273469" stroke-width="3.2" stroke-linejoin="round"/><circle cx="19.5" cy="23" r="1.8" fill="#273469"/><circle cx="28.5" cy="23" r="1.8" fill="#273469"/><path d="M20.5 28c2.4 2.1 4.6 2.1 7 0" fill="none" stroke="#273469" stroke-width="2" stroke-linecap="round"/></svg>`
+      : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9Z" fill="#8edcff" stroke="#315b94" stroke-width="2" stroke-linejoin="round"/></svg>`;
+    return `<span class="jar-star ${type}" style="--star-index:${Math.min(index, 24)};--star-tilt:${tilt}deg">${svg}</span>`;
+  }
+
+  function starJarView() {
+    const { balance } = totals();
+    const bigCount = Math.floor(balance / 10);
+    const smallCount = balance % 10;
+    const density = bigCount <= 8 ? 'sparse' : bigCount <= 20 ? 'medium' : bigCount <= 40 ? 'compact' : bigCount <= 80 ? 'dense' : 'tiny';
+    const stars = [
+      ...Array.from({ length: bigCount }, (_, index) => jarStarMarkup('big', index)),
+      ...Array.from({ length: smallCount }, (_, index) => jarStarMarkup('small', index))
+    ].join('');
+    return `
+      <section class="star-jar-card" aria-label="星星罐，共有 ${balance} 颗星星，相当于 ${bigCount} 颗大星星和 ${smallCount} 颗小星星">
+        <div class="jar-heading">
+          <div><span class="jar-kicker">${ICON.star} 星星罐</span><h2><b>${balance}</b> 颗星星</h2></div>
+          <span class="jar-rule">1 大 = 10 小</span>
+        </div>
+        <div class="jar-layout">
+          <div class="jar-breakdown">
+            <div class="jar-count big-count"><span class="count-star">${jarStarMarkup('big', 0)}</span><div><b>${bigCount}</b><small>颗大星星</small></div></div>
+            <div class="jar-count small-count"><span class="count-star">${jarStarMarkup('small', 0)}</span><div><b>${smallCount}</b><small>颗小星星</small></div></div>
+            <div class="jar-equation">${bigCount} × 10 + ${smallCount} = ${balance}★</div>
+          </div>
+          <div class="jar-scene" aria-hidden="true">
+            <div class="jar-lid"></div>
+            <div class="jar-body">
+              <div class="jar-stars ${density} ${balance === 0 ? 'is-empty' : ''}">${stars || '<span class="jar-empty">还没装星星</span>'}</div>
+              <span class="jar-shine"></span>
+            </div>
+          </div>
+        </div>
+      </section>`;
   }
 
   function petStatus(pet) {
@@ -282,7 +323,7 @@
     const pendingTasks = state.tasks.filter(task => !todayTaskLog(task.id));
     const doneCount = state.tasks.length - pendingTasks.length;
     const tasksDone = state.tasks.length > 0 && pendingTasks.length === 0;
-    return `${topbar()}${heroView()}
+    return `${topbar()}${heroView()}${starJarView()}${petSectionView()}
       <section class="page-section" aria-labelledby="today-title">
         <div class="section-heading">
           <div><h2 id="today-title">今天赚星星</h2><p>每件事今天只能做一次</p></div>

@@ -257,6 +257,102 @@ button:focus-visible, input:focus-visible {
 }
 @keyframes hero-float { 50% { transform: translateY(-7px) rotate(1deg); } }
 
+.star-jar-card {
+  position: relative;
+  margin-top: 15px;
+  padding: 18px 20px 16px;
+  overflow: hidden;
+  border: 2px solid rgba(108, 99, 232, .1);
+  border-radius: 30px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(237, 249, 255, .88));
+  box-shadow: 0 14px 38px rgba(68, 75, 132, .1);
+  backdrop-filter: blur(14px);
+}
+.star-jar-card::before {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -70px;
+  width: 190px;
+  height: 190px;
+  border: 28px solid rgba(120, 207, 255, .1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.jar-heading { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.jar-kicker { display: inline-flex; align-items: center; gap: 5px; color: var(--lavender-deep); font-size: 11px; font-weight: 900; letter-spacing: .08em; }
+.jar-kicker svg { width: 16px; height: 16px; }
+.jar-heading h2 { margin: 3px 0 0; font-size: 18px; letter-spacing: -.03em; }
+.jar-heading h2 b { font-size: 29px; line-height: 1; }
+.jar-rule { flex: 0 0 auto; padding: 6px 9px; border-radius: 999px; background: var(--lavender-soft); color: var(--lavender-deep); font-size: 10px; font-weight: 900; }
+.jar-layout { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.jar-breakdown { display: grid; min-width: 0; flex: 1; gap: 8px; }
+.jar-count { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 17px; background: rgba(255, 255, 255, .82); box-shadow: 0 5px 14px rgba(68, 75, 132, .06); }
+.jar-count .count-star { display: grid; width: 43px; height: 43px; flex: 0 0 auto; place-items: center; }
+.jar-count.small-count .count-star { width: 43px; height: 43px; }
+.jar-count .count-star .jar-star { width: 39px; height: 39px; animation: none; }
+.jar-count.small-count .count-star .jar-star { width: 26px; height: 26px; }
+.jar-count b { display: block; font-size: 22px; line-height: 1; }
+.jar-count small { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 10px; font-weight: 800; white-space: nowrap; }
+.jar-equation { padding: 8px 9px; border-radius: 13px; background: var(--lavender-soft); color: var(--lavender-deep); font-size: 10px; font-weight: 900; text-align: center; white-space: nowrap; }
+.jar-scene { position: relative; width: 188px; height: 222px; flex: 0 0 auto; }
+.jar-lid {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  z-index: 4;
+  width: 58%;
+  height: 27px;
+  border: 4px solid #315b94;
+  border-radius: 13px 13px 8px 8px;
+  background: linear-gradient(#b9e8ff, #77c6f1);
+  box-shadow: inset 0 5px 0 rgba(255, 255, 255, .45), 0 4px 0 rgba(49, 91, 148, .13);
+  transform: translateX(-50%);
+}
+.jar-lid::after { content: ""; position: absolute; left: 12%; right: 12%; top: 7px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .6); }
+.jar-body {
+  position: absolute;
+  inset: 25px 8% 3px;
+  overflow: hidden;
+  border: 4px solid #315b94;
+  border-radius: 22px 22px 43px 43px;
+  background: linear-gradient(145deg, rgba(224, 247, 255, .66), rgba(255, 255, 255, .62));
+  box-shadow: inset 9px 0 0 rgba(255, 255, 255, .36), inset -8px -8px 0 rgba(113, 188, 230, .13), 0 12px 22px rgba(71, 117, 164, .13);
+}
+.jar-body::before { content: ""; position: absolute; left: 15%; right: 15%; top: 8px; height: 6px; border-radius: 50%; background: rgba(68, 139, 190, .14); }
+.jar-stars {
+  position: absolute;
+  inset: 31px 11% 22px;
+  z-index: 2;
+  display: flex;
+  overflow: hidden;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 2px;
+}
+.jar-star { display: block; flex: 0 0 auto; transform: rotate(var(--star-tilt, 0deg)); animation: jar-star-in .34s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--star-index, 0) * 18ms); }
+.jar-star svg { display: block; width: 100%; height: 100%; }
+.jar-stars .jar-star.big { width: 30px; height: 30px; }
+.jar-stars .jar-star.small { width: 14px; height: 14px; }
+.jar-stars.medium .jar-star.big { width: 23px; height: 23px; }
+.jar-stars.medium .jar-star.small { width: 12px; height: 12px; }
+.jar-stars.compact .jar-star.big { width: 18px; height: 18px; }
+.jar-stars.compact .jar-star.small { width: 10px; height: 10px; }
+.jar-stars.dense { gap: 1px; }
+.jar-stars.dense .jar-star.big { width: 13px; height: 13px; }
+.jar-stars.dense .jar-star.small { width: 8px; height: 8px; }
+.jar-stars.tiny { gap: 0; }
+.jar-stars.tiny .jar-star.big { width: 9px; height: 9px; }
+.jar-stars.tiny .jar-star.small { width: 6px; height: 6px; }
+.jar-stars.is-empty { align-content: center; }
+.jar-empty { padding: 8px 11px; border-radius: 999px; background: rgba(255, 255, 255, .75); color: #6680a3; font-size: 11px; font-weight: 800; }
+.jar-shine { position: absolute; left: 16px; top: 34px; z-index: 1; width: 8px; height: 72px; border-radius: 999px; background: rgba(255, 255, 255, .6); transform: rotate(7deg); }
+@keyframes jar-star-in {
+  from { opacity: 0; transform: translateY(14px) rotate(var(--star-tilt, 0deg)) scale(.45); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--star-tilt, 0deg)) scale(1); }
+}
+
 .pet-room {
   margin-top: 15px;
   padding: 16px;
@@ -735,6 +831,12 @@ button:focus-visible, input:focus-visible {
   .hero-card { min-height: 310px; }
   .hero-copy { min-height: 310px; padding: 36px 0 30px 38px; }
   .hero-art { width: 300px; height: 320px; right: 18px; bottom: -10px; }
+  .star-jar-card { display: grid; grid-template-columns: minmax(0, 1fr) 225px; grid-template-areas: "head jar" "break jar"; column-gap: 26px; align-items: center; padding: 21px 28px 19px; }
+  .jar-heading { grid-area: head; align-self: end; }
+  .jar-layout { display: contents; }
+  .jar-breakdown { grid-area: break; grid-template-columns: 1fr 1fr; align-self: start; margin-top: 12px; }
+  .jar-equation { grid-column: 1 / -1; }
+  .jar-scene { grid-area: jar; width: 220px; height: 238px; justify-self: center; }
   .pet-room { padding: 20px; }
   .pet-grid { gap: 15px; }
   .pet-card { padding: 17px 14px 13px; }
@@ -755,6 +857,8 @@ button:focus-visible, input:focus-visible {
   .hero-card { min-height: 326px; }
   .hero-copy { min-height: 326px; padding: 38px 0 32px 42px; }
   .hero-art { width: 340px; height: 350px; right: 24px; bottom: -12px; }
+  .star-jar-card { grid-template-columns: minmax(0, 1fr) 245px; padding-right: 34px; }
+  .jar-scene { width: 235px; height: 252px; }
   .history-layout { grid-template-columns: minmax(0, 1.2fr) minmax(350px, .8fr); align-items: start; }
   .fortnight-chart { width: 100%; min-width: 620px; }
 }
@@ -775,6 +879,29 @@ button:focus-visible, input:focus-visible {
   .hero-mini-stats { gap: 5px; }
   .hero-mini-stats span { padding: 5px 7px; font-size: 10px; }
   .hero-art { right: -6px; bottom: -8px; width: 49%; height: 230px; }
+  .star-jar-card { margin-top: 12px; padding: 13px 10px 10px; border-radius: 24px; }
+  .jar-heading { margin: 0 3px; }
+  .jar-kicker { font-size: 9.5px; }
+  .jar-heading h2 { font-size: 16px; }
+  .jar-heading h2 b { font-size: 25px; }
+  .jar-rule { padding: 5px 7px; font-size: 8.5px; }
+  .jar-layout { gap: 5px; margin-top: 2px; }
+  .jar-breakdown { gap: 5px; }
+  .jar-count { gap: 5px; padding: 5px 6px; border-radius: 14px; }
+  .jar-count .count-star, .jar-count.small-count .count-star { width: 35px; height: 35px; }
+  .jar-count .count-star .jar-star { width: 32px; height: 32px; }
+  .jar-count.small-count .count-star .jar-star { width: 22px; height: 22px; }
+  .jar-count b { font-size: 19px; }
+  .jar-count small { margin-top: 2px; font-size: 8.5px; }
+  .jar-equation { padding: 6px 4px; font-size: 8.5px; }
+  .jar-scene { width: 157px; height: 193px; }
+  .jar-lid { top: 5px; height: 24px; border-width: 3px; }
+  .jar-body { inset: 22px 7% 2px; border-width: 3px; border-radius: 18px 18px 36px 36px; }
+  .jar-stars { inset: 28px 10% 18px; gap: 1px; }
+  .jar-stars .jar-star.big { width: 26px; height: 26px; }
+  .jar-stars .jar-star.small { width: 12px; height: 12px; }
+  .jar-stars.medium .jar-star.big { width: 21px; height: 21px; }
+  .jar-shine { left: 11px; top: 28px; width: 6px; height: 58px; }
   .pet-room { margin-top: 12px; padding: 12px 9px 10px; border-radius: 24px; }
   .pet-room-heading { margin: 0 4px 9px; }
   .pet-room-heading h2 { font-size: 18px; }
