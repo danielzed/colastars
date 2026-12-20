@@ -21,6 +21,7 @@
 - 根目录中的 `index.html`、`styles.css`、`app.js` 和 `assets` 是唯一网页源码；安卓构建时会自动同步到 APK。
 - 安装 JDK 17、Android SDK 35 后，运行 `build-apk.cmd` 可重新生成安装包；也可以直接用 Android Studio 打开 `android` 目录。
 - 电脑上双击 `start.cmd` 可直接预览网页版本。
+- 电脑上双击 `watch-demo.cmd` 可预览 320×360 的小天才手表版效果；手表版使用演示数据，只能查看，不与手机版数据互通。
 
 ## 图片说明
 
