@@ -1,7 +1,11 @@
 .tooling/
 .git-tool/
+.tmp/
 android/.gradle/
 android/local.properties
 android/**/build/
+android-watch/.gradle/
+android-watch/local.properties
+android-watch/**/build/
 *.iml
 .idea/
